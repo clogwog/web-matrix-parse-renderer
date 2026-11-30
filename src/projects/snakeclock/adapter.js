@@ -1,7 +1,7 @@
-import { compileSources } from "../../cpp/compile.js?v=20261130";
-import { createSession } from "../../cpp/interpreter.js?v=20261130";
-import { MatrixProject } from "../project.js?v=20261130";
-import { SNAKE_ENTRIES, loadSnakeFiles } from "./load.js?v=20261130";
+import { compileSources } from "../../cpp/compile.js?v=20261201";
+import { createSession } from "../../cpp/interpreter.js?v=20261201";
+import { MatrixProject } from "../project.js?v=20261201";
+import { SNAKE_ENTRIES, loadSnakeFiles } from "./load.js?v=20261201";
 
 const DESCRIPTION = "A green snake hunts a red apple while the local time cycles from red through white toward green. Interpreted from clogwog/snakeclock.";
 const SHOWS = "The snake grows when it reaches the apple. HH:MM:SS sits across the top in a shifting colour.";

@@ -1,14 +1,14 @@
-import { pacmanClockProject } from "./pacmanclock/adapter.js?v=20261130";
-import { pongClockProject } from "./pongclock/adapter.js?v=20261130";
-import { matrixClockProject } from "./matrixclock/adapter.js?v=20261130";
-import { tetrisClockProject } from "./tetrisclock/adapter.js?v=20261130";
-import { plasmaClockProject } from "./plasmaclock/adapter.js?v=20261130";
-import { snakeClockProject } from "./snakeclock/adapter.js?v=20261130";
-import { marioClockProject } from "./marioclock/adapter.js?v=20261130";
-import { gameOfLifeProject } from "./gameoflifegame/adapter.js?v=20261130";
-import { danceMonkeyProject } from "./dancemonkey/adapter.js?v=20261130";
-import { rexieProject } from "./rexie/adapter.js?v=20261130";
-import { sunlightClockProject } from "./sunlightclock/adapter.js?v=20261130";
+import { pacmanClockProject } from "./pacmanclock/adapter.js?v=20261201";
+import { pongClockProject } from "./pongclock/adapter.js?v=20261201";
+import { matrixClockProject } from "./matrixclock/adapter.js?v=20261201";
+import { tetrisClockProject } from "./tetrisclock/adapter.js?v=20261201";
+import { plasmaClockProject } from "./plasmaclock/adapter.js?v=20261201";
+import { snakeClockProject } from "./snakeclock/adapter.js?v=20261201";
+import { marioClockProject } from "./marioclock/adapter.js?v=20261201";
+import { gameOfLifeProject } from "./gameoflifegame/adapter.js?v=20261201";
+import { danceMonkeyProject } from "./dancemonkey/adapter.js?v=20261201";
+import { rexieProject } from "./rexie/adapter.js?v=20261201";
+import { sunlightClockProject } from "./sunlightclock/adapter.js?v=20261201";
 
 const projects = [pacmanClockProject, pongClockProject, matrixClockProject, tetrisClockProject, plasmaClockProject, snakeClockProject, marioClockProject, gameOfLifeProject, danceMonkeyProject, rexieProject, sunlightClockProject];
 

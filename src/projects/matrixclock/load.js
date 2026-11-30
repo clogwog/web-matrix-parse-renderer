@@ -1,4 +1,4 @@
-import { withAssetVersion } from "../../version.js?v=20261130";
+import { withAssetVersion } from "../../version.js?v=20261201";
 
 const FILES = [
     "sources/matrixclock.cc",

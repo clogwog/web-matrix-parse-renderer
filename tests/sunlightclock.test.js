@@ -48,7 +48,32 @@ test("sunlightclock draws Melbourne noon and night, then moves with the clock", 
     const hourLater = demo.step(demoWhen + 1000);
     assert.ok(bufferDelta(start.frame.pixels, hourLater.frame.pixels) > 0);
     assert.equal(start.frame.brightness, 50);
+
+    const flock = open(program, files, ["sunlightclock"], when);
+    const left = birdXs(flock.step(when).frame);
+    flock.step(when + 500);
+    const right = birdXs(flock.step(when + 1000).frame);
+    assert.ok(left.length > 0);
+    assert.ok(right.length > 0);
+    assert.notDeepEqual(left, right);
 });
+
+function birdXs(frame)
+{
+    const xs = [];
+    for (let y = 0; y < frame.height; y++)
+    {
+        for (let x = 0; x < frame.width; x++)
+        {
+            const px = readPixel(frame, x, y);
+            if (px[0] === 20 && px[1] === 24 && px[2] === 40)
+            {
+                xs.push(x);
+            }
+        }
+    }
+    return xs;
+}
 
 function melbourne(year, month, day, hour, minute)
 {

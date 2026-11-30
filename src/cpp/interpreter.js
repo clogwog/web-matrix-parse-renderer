@@ -1,6 +1,6 @@
-import { VirtualMatrix } from "../matrix/virtual-matrix.js?v=20261130";
-import { localParts } from "../matrix/clock.js?v=20261130";
-import { drawBdfText, parseBdf } from "../matrix/bdf.js?v=20261130";
+import { VirtualMatrix } from "../matrix/virtual-matrix.js?v=20261201";
+import { localParts } from "../matrix/clock.js?v=20261201";
+import { drawBdfText, parseBdf } from "../matrix/bdf.js?v=20261201";
 
 const HOST_STRUCTS = new Map([
     ["timeval", [
@@ -832,6 +832,17 @@ export function createSession(program, options)
     };
 }
 
+function hostMillis(ctx)
+{
+    if (ctx.clock && ctx.clock.isFrozen())
+    {
+        return ctx.now;
+    }
+    const wall = Date.now();
+    const frac = performance.now() % 1;
+    return wall + frac;
+}
+
 function installHosts(ctx)
 {
     function host(fn)
@@ -875,9 +886,19 @@ function installHosts(ctx)
         {
             throw new Error("gettimeofday expects a timeval");
         }
-        const ms = ctx.now;
-        target.tv_sec = Math.floor(ms / 1000);
-        target.tv_usec = Math.floor(ms % 1000) * 1000;
+        const ms = hostMillis(ctx);
+        const sec = Math.floor(ms / 1000);
+        let usec = Math.round((ms - sec * 1000) * 1000);
+        if (usec < 0)
+        {
+            usec = 0;
+        }
+        if (usec > 999999)
+        {
+            usec = 999999;
+        }
+        target.tv_sec = sec;
+        target.tv_usec = usec;
         return 0;
     });
     const difftime = host(function (_this, args)
