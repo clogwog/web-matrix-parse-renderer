@@ -1,6 +1,6 @@
-import { VirtualMatrix } from "../matrix/virtual-matrix.js?v=20261028";
-import { localParts } from "../matrix/clock.js?v=20261028";
-import { drawBdfText, parseBdf } from "../matrix/bdf.js?v=20261028";
+import { VirtualMatrix } from "../matrix/virtual-matrix.js?v=20261130";
+import { localParts } from "../matrix/clock.js?v=20261130";
+import { drawBdfText, parseBdf } from "../matrix/bdf.js?v=20261130";
 
 const HOST_STRUCTS = new Map([
     ["timeval", [
@@ -128,6 +128,50 @@ function asFloat(value)
     return { __float: true, v: num(value) };
 }
 
+function isAddress(value)
+{
+    if (!value || typeof value !== "object" || value.__float)
+    {
+        return false;
+    }
+    if (value.__class === "string" || value.__ostream || value.__endl || value.__brace)
+    {
+        return false;
+    }
+    return !!(value.__ptr || value.__class || value.__fields || value.__struct || value.__matrix);
+}
+
+function pointerEqual(left, right)
+{
+    const leftNull = nullPointer(left);
+    const rightNull = nullPointer(right);
+    if (leftNull || rightNull)
+    {
+        return leftNull && rightNull;
+    }
+    const leftObj = left.__ptr ? left.lv.get() : left;
+    const rightObj = right.__ptr ? right.lv.get() : right;
+    if (left.__ptr && right.__ptr)
+    {
+        return left.lv === right.lv;
+    }
+    return leftObj === rightObj;
+}
+
+function nullPointer(value)
+{
+    if (value == null || value === 0 || value === false)
+    {
+        return true;
+    }
+    if (value.__ptr)
+    {
+        const target = value.lv.get();
+        return target == null || target === 0;
+    }
+    return false;
+}
+
 function truthy(value)
 {
     if (isFloat(value))
@@ -194,6 +238,11 @@ function applyBin(op, left, right)
         if (leftText != null && rightText != null)
         {
             const same = leftText === rightText;
+            return op === "==" ? same : !same;
+        }
+        if (isAddress(left) || isAddress(right))
+        {
+            const same = pointerEqual(left, right);
             return op === "==" ? same : !same;
         }
         return op === "==" ? a === b : a !== b;
@@ -2608,6 +2657,11 @@ function storedSequenceValue(value, vec, ctx)
 
 function* evalCall(node, env, ctx)
 {
+    if (node.callee.kind === "ident" && (node.callee.name === "string" || node.callee.name === "std::string"))
+    {
+        const value = node.args[0] ? yield* evalExpr(node.args[0], env, ctx) : "";
+        return makeString(textOf(value));
+    }
     if (node.callee.kind === "ident" && (ctx.classes.has(node.callee.name) || (ctx.hostCtors && ctx.hostCtors.has(node.callee.name))))
     {
         return yield* construct(node.callee.name, node.args, env, ctx);

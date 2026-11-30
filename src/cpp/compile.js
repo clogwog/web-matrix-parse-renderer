@@ -1,7 +1,7 @@
-import { lex } from "./lexer.js?v=20261028";
-import { expandMacros, preprocess } from "./preprocessor.js?v=20261028";
-import { parseTokens, seedTypes } from "./parser.js?v=20261028";
-import { linkProgram } from "./interpreter.js?v=20261028";
+import { lex } from "./lexer.js?v=20261130";
+import { expandMacros, preprocess } from "./preprocessor.js?v=20261130";
+import { parseTokens, seedTypes } from "./parser.js?v=20261130";
+import { linkProgram } from "./interpreter.js?v=20261130";
 
 export function compileSources(fileMap, entries)
 {

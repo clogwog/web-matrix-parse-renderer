@@ -1,6 +1,6 @@
 # Matrix bench
 
-A browser simulator for a 32×32 RGB LED matrix. The registered projects are [pacmanclock](https://github.com/clogwog/pacmanclock), [pongclock](https://github.com/clogwog/pongclock), [matrixclock](https://github.com/clogwog/matrixclock), [tetrisclock](https://github.com/clogwog/tetrisclock), [plasmaclock](https://github.com/clogwog/plasmaclock), [snakeclock](https://github.com/clogwog/snakeclock), [marioclock](https://github.com/clogwog/marioclock), [gameoflifegame](https://github.com/clogwog/gameoflifegame), [dancemonkey](https://github.com/clogwog/dancemonkey), and [rexie](https://github.com/clogwog/rexie). The page loads each program’s C++ and runs it on a virtual panel of round, glowing pixels. Clocks use this computer’s local time.
+A browser simulator for a 32×32 RGB LED matrix. The registered projects are [pacmanclock](https://github.com/clogwog/pacmanclock), [pongclock](https://github.com/clogwog/pongclock), [matrixclock](https://github.com/clogwog/matrixclock), [tetrisclock](https://github.com/clogwog/tetrisclock), [plasmaclock](https://github.com/clogwog/plasmaclock), [snakeclock](https://github.com/clogwog/snakeclock), [marioclock](https://github.com/clogwog/marioclock), [gameoflifegame](https://github.com/clogwog/gameoflifegame), [dancemonkey](https://github.com/clogwog/dancemonkey), [rexie](https://github.com/clogwog/rexie), and [sunlightclock](https://github.com/clogwog/sunlightclock). The page loads each program’s C++ and runs it on a virtual panel of round, glowing pixels. Clocks use this computer’s local time, except Sunlight Clock, which reads Australia/Melbourne on every frame.
 
 The live demo is [clogwog.net/projects/panel-player](https://clogwog.net/projects/panel-player/).
 
@@ -14,6 +14,7 @@ The live demo is [clogwog.net/projects/panel-player](https://clogwog.net/project
 - [Game of Life](https://clogwog.net/projects/panel-player/?project=gameoflifegame)
 - [Dance Monkey](https://clogwog.net/projects/panel-player/?project=dancemonkey)
 - [Rexie](https://clogwog.net/projects/panel-player/?project=rexie)
+- [Sunlight Clock](https://clogwog.net/projects/panel-player/?project=sunlightclock)
 
 ![Pac-Man Clock at 14:35](docs/preview/pacmanclock-1435.png)
 
@@ -37,6 +38,8 @@ The live demo is [clogwog.net/projects/panel-player](https://clogwog.net/project
 
 ![Rexie at 14:35, the dinosaur a few frames in](docs/preview/rexie-1435.png)
 
+![Sunlight Clock at Melbourne noon, 30 Nov 2026](docs/preview/sunlightclock-noon.png)
+
 ## Run it
 
 The site is static. ES modules will not load from a `file://` URL, so use a local static server from the repo root:
@@ -59,6 +62,8 @@ The page reads a `project` query parameter. These open a project directly:
 - `?project=gameoflifegame`
 - `?project=dancemonkey`
 - `?project=rexie`
+- `?project=sunlightclock`
+- `?project=sunlightclock&demo=1` plays the current Melbourne date from midnight. `speed=N` is simulated minutes per real second (default 60) and is passed as `--demo-speed`.
 
 `?brightness=` is optional and runs from 0 to 160. 0 shows the raw `SetPixel` bytes. Above 0, the strongest channel is lifted (100 is the sRGB step, 140 the default, 160 the top) and the other channels follow the RGB-matrix CIE1931 curve, the same curve `SetPixel` applies before PWM. That keeps a pastel sprite’s hue. A CIE duty below 8/2047 stays off, so one-count anti-alias dust does not light up around Rexie. Tetris (channels near 51), Pong digits (100), Pong’s centre dashes (10), Plasma (scaled by 0.5), Snake (body 80, clock at HSV value 0.4), Mario (every channel multiplied by 0.5), Game of Life (channels scaled by 0.5), Dance Monkey, and Rexie (sprite scaled by 0.2, clock ink at 20) still brighten with the slider. 255 stays full, so Pac-Man and Matrix do not clip. An off LED is black and has no centre dot, so it is never lighter than a dim lit one. The Screen slider remembers the choice in `localStorage`.
 
@@ -112,6 +117,7 @@ npm run preview
 | `src/projects/gameoflifegame/` | Vendored Game of Life sources, digit font, system stubs, adapter |
 | `src/projects/dancemonkey/` | Vendored Dance Monkey sources, sprite header, digit font, system stubs, adapter |
 | `src/projects/rexie/` | Vendored Rexie sources, sprite header, digit font, system stubs, adapter |
+| `src/projects/sunlightclock/` | Vendored Sunlight Clock sources, system stubs, adapter |
 | `src/matrix/bdf.js` | BDF loader used by the host `DrawText` |
 | `index.html` | The bench UI |
 
@@ -315,6 +321,15 @@ Interpreted from the current upstream sources:
 - One frame per `usleep(150000)`. The bench waits about 150&nbsp;ms between steps
 - The same subset as Dance Monkey covers this program. No new C++ constructs were required
 
+## What sunlightclock does here
+
+Interpreted from [clogwog/sunlightclock](https://github.com/clogwog/sunlightclock) at `74f01ca`:
+
+- `time(0)` and `gettimeofday` run on every frame. `MelbourneFromUnix` turns that UTC instant into Australia/Melbourne, including the October–April daylight rule. The Pi zone is not used
+- The bench passes `--demo` and `--demo-speed` when the page is `?project=sunlightclock&demo=1`. `speed` defaults to 60 simulated minutes per real second
+- Driver brightness is 50. A frame is published at `SwapOnVSync`
+- A live canvas pointer compares unequal to 0, so `DrawSky` copies its buffer with `SetPixel`. `string(argv[i])` builds the demo-speed argument
+
 ## What is not simulated
 
 - A general template system. The subset knows `vector<T>`, `deque<T>` (the same object, plus `push_front` and `front`), `shared_ptr<T>` as the object itself (no control block or `use_count`), `make_shared<T>(...)`, and `vector::begin` / `erase` combined with iterator `+`. A `>>` token can close two template argument lists
@@ -355,3 +370,5 @@ Interpreted from the current upstream sources:
 `src/projects/dancemonkey/sources/dancemonkey.cpp`, `brent.h`, and `pongnumberfont.bdf` are from [clogwog/dancemonkey](https://github.com/clogwog/dancemonkey) at `295799705fe849100fe6a6e8742a58d8adef3400`. The sprite header is the font. Upstream `brent.gif` and `david_brent_monkey_dance.gif` are not vendored. The RGB-matrix library under upstream `include/` and `lib/` is not vendored.
 
 `src/projects/rexie/sources/rexie.cpp`, `rexieanimation.h`, and `pongnumberfont.bdf` are from [clogwog/rexie](https://github.com/clogwog/rexie) at `2e2411079a15f18e653fff8c09d1ee9206a34783`. The sprite header is generated from the upstream `icons/*.bmp` files, which are not vendored separately. The RGB-matrix library under upstream `include/` and `lib/` is not vendored.
+
+`src/projects/sunlightclock/sources/sunlightclock.cc`, `scene.cc`, and `scene.h` are from [clogwog/sunlightclock](https://github.com/clogwog/sunlightclock) at `74f01ca41a9959553c2ea46d8b0a0cf77cc88abb`. Upstream `docs/` stills and the day-cycle GIF are not vendored. The RGB-matrix library under upstream `include/` and `lib/` is not vendored.

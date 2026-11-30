@@ -1,4 +1,4 @@
-import { withAssetVersion } from "../../version.js?v=20261028";
+import { withAssetVersion } from "../../version.js?v=20261130";
 
 const FILES = [
     "sources/snakeclock.cpp",

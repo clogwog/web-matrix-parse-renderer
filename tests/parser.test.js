@@ -38,6 +38,46 @@ test("stripComments keeps newlines and string contents", () =>
     assert.equal(out.includes("block"), false);
 });
 
+test("a live canvas pointer compares as non-null", () =>
+{
+    const source = [
+        "int main()",
+        "{",
+        "    GPIO io;",
+        "    RGBMatrix* matrix = new RGBMatrix(&io, 32, 1);",
+        "    FrameCanvas* canvas = matrix->CreateFrameCanvas();",
+        "    int live = canvas != 0;",
+        "    int dead = canvas == 0;",
+        "    SetPixel(0, 0, live, dead, 0);",
+        "    Swap();",
+        "}"
+    ].join("\n");
+    const files = new Map([["main.cc", source]]);
+    const program = compileSources(files, ["main.cc"]);
+    const calls = [];
+    program.functions.set("SetPixel", {
+        __host: true,
+        __call(_this, args)
+        {
+            calls.push(args);
+            return 0;
+        }
+    });
+    program.functions.set("Swap", {
+        __host: true,
+        __call(_this, _args, ctx)
+        {
+            ctx.frameReady = true;
+            ctx.pendingFrame = { calls: calls.slice() };
+            return 0;
+        }
+    });
+    const session = createSession(program, { clock: createClock(0) });
+    const step = session.step(0);
+    assert.equal(step.done, false);
+    assert.deepEqual(calls[0], [0, 0, 1, 0, 0]);
+});
+
 test("parser reads a small drawing program", () =>
 {
     const source = [

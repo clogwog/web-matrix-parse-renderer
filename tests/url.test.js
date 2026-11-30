@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { locationWithProject, projectIdFromQuery, resolveProjectId } from "../src/projects/url.js";
 
-const IDS = ["pacmanclock", "pongclock", "matrixclock", "tetrisclock", "plasmaclock", "snakeclock", "marioclock", "gameoflifegame", "dancemonkey", "rexie"];
+const IDS = ["pacmanclock", "pongclock", "matrixclock", "tetrisclock", "plasmaclock", "snakeclock", "marioclock", "gameoflifegame", "dancemonkey", "rexie", "sunlightclock"];
 
 test("project query accepts the clock ids and ignores anything else", () =>
 {
@@ -29,6 +29,8 @@ test("project query accepts the clock ids and ignores anything else", () =>
     assert.equal(resolveProjectId("?project=dancemonkey", IDS), "dancemonkey");
     assert.equal(projectIdFromQuery("?project=rexie", IDS), "rexie");
     assert.equal(resolveProjectId("?project=rexie", IDS), "rexie");
+    assert.equal(projectIdFromQuery("?project=sunlightclock", IDS), "sunlightclock");
+    assert.equal(resolveProjectId("?demo=1&project=sunlightclock", IDS), "sunlightclock");
     assert.equal(projectIdFromQuery("?v=20261018&project=pongclock", IDS), "pongclock");
     assert.equal(resolveProjectId("", IDS), "pacmanclock");
     assert.equal(resolveProjectId("?project=missing", IDS), "pacmanclock");

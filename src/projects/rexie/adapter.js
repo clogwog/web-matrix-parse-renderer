@@ -1,7 +1,7 @@
-import { compileSources } from "../../cpp/compile.js?v=20261028";
-import { createSession } from "../../cpp/interpreter.js?v=20261028";
-import { MatrixProject } from "../project.js?v=20261028";
-import { REXIE_ENTRIES, loadRexieFiles } from "./load.js?v=20261028";
+import { compileSources } from "../../cpp/compile.js?v=20261130";
+import { createSession } from "../../cpp/interpreter.js?v=20261130";
+import { MatrixProject } from "../project.js?v=20261130";
+import { REXIE_ENTRIES, loadRexieFiles } from "./load.js?v=20261130";
 
 const DESCRIPTION = "The offline Chrome dinosaur runs under a dim HH:MM. Only the pixels that changed are repainted. Interpreted from clogwog/rexie.";
 const SHOWS = "80 sprite frames, played twice, with the hour and minute from pongnumberfont.bdf.";

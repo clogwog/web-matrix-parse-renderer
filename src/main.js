@@ -1,10 +1,10 @@
-import { BUILD_VERSION } from "./version.js?v=20261028";
-import { createClock } from "./matrix/clock.js?v=20261028";
-import { findProject, listProjects } from "./projects/registry.js?v=20261028";
-import { PROJECT_TILE, PROJECT_TILE_GAP, placeProjectTiles } from "./projects/rail.js?v=20261028";
-import { locationWithProject, resolveProjectId } from "./projects/url.js?v=20261028";
-import { brightnessFromQuery, DEFAULT_DISPLAY_BRIGHTNESS, DISPLAY_BRIGHTNESS_MAX, DISPLAY_STORAGE_KEY, locationWithBrightness, parseBrightness } from "./render/display.js?v=20261028";
-import { PanelView } from "./render/panel-view.js?v=20261028";
+import { BUILD_VERSION } from "./version.js?v=20261130";
+import { createClock } from "./matrix/clock.js?v=20261130";
+import { findProject, listProjects } from "./projects/registry.js?v=20261130";
+import { PROJECT_TILE, PROJECT_TILE_GAP, placeProjectTiles } from "./projects/rail.js?v=20261130";
+import { locationWithProject, resolveProjectId } from "./projects/url.js?v=20261130";
+import { brightnessFromQuery, DEFAULT_DISPLAY_BRIGHTNESS, DISPLAY_BRIGHTNESS_MAX, DISPLAY_STORAGE_KEY, locationWithBrightness, parseBrightness } from "./render/display.js?v=20261130";
+import { PanelView } from "./render/panel-view.js?v=20261130";
 
 const description = document.querySelector("#description");
 const repoLink = document.querySelector("#repo");
@@ -432,7 +432,7 @@ async function boot(id, historyMode)
     fpsStamp = performance.now();
     try
     {
-        const handle = await project.start({
+        const host = {
             clock,
             schedule,
             cancel,
@@ -478,7 +478,14 @@ async function boot(id, historyMode)
                 }
                 statusLabel.textContent = "Program finished.";
             }
-        });
+        };
+        if (typeof project.argvFor === "function")
+        {
+            const argv = project.argvFor(window.location.search);
+            host.argc = argv.length;
+            host.argv = argv;
+        }
+        const handle = await project.start(host);
         if (token !== bootToken)
         {
             handle.stop();
