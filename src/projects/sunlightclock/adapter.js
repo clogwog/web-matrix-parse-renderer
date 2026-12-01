@@ -1,8 +1,8 @@
-import { compileSources } from "../../cpp/compile.js?v=20261202";
-import { createSession } from "../../cpp/interpreter.js?v=20261202";
-import { MatrixProject } from "../project.js?v=20261202";
-import { sunlightArgv } from "./argv.js?v=20261202";
-import { SUNLIGHT_ENTRIES, loadSunlightFiles } from "./load.js?v=20261202";
+import { compileSources } from "../../cpp/compile.js?v=20261203";
+import { createSession } from "../../cpp/interpreter.js?v=20261203";
+import { MatrixProject } from "../project.js?v=20261203";
+import { sunlightArgv } from "./argv.js?v=20261203";
+import { SUNLIGHT_ENTRIES, loadSunlightFiles } from "./load.js?v=20261203";
 
 const DESCRIPTION = "Sunlight clock: a sky that follows the real sun and moon over Melbourne, sunrise, clouds and birds by day, sunset, stars and moon phases at night";
 const SHOWS = "HH:MM in Australia/Melbourne, redrawn every frame. ?demo=1 plays that day from midnight; speed=N is simulated minutes per real second.";

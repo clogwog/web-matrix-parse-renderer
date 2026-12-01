@@ -1,4 +1,4 @@
-import { withAssetVersion } from "../../version.js?v=20261202";
+import { withAssetVersion } from "../../version.js?v=20261203";
 
 const FILES = [
     "sources/rexie.cpp",

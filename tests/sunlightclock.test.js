@@ -57,6 +57,12 @@ test("sunlightclock draws Melbourne noon and night, then moves with the clock", 
     assert.ok(earlyStars.length >= 5);
     assert.ok(laterStars.length >= 5);
     assert.notDeepEqual(earlyStars, laterStars);
+    const earlyBright = brightStars(nightEarly.frame);
+    const laterBright = brightStars(nightLater.frame);
+    const turned = commonTurn(earlyBright, laterBright);
+    assert.ok(earlyBright.length >= 8, String(earlyBright.length));
+    assert.ok(turned.hit >= earlyBright.length - 4, JSON.stringify(turned));
+    assert.ok(Math.abs(turned.deg) >= 20, JSON.stringify(turned));
 
     const flock = open(program, files, ["sunlightclock"], when);
     const left = birdXs(flock.step(when).frame);
@@ -66,6 +72,64 @@ test("sunlightclock draws Melbourne noon and night, then moves with the clock", 
     assert.ok(right.length > 0);
     assert.notDeepEqual(left, right);
 });
+
+function commonTurn(early, later)
+{
+    const poleX = 22;
+    const poleY = 7;
+    let best = { deg: 0, hit: 0 };
+    for (let deg = -180; deg <= 180; deg++)
+    {
+        const theta = deg * Math.PI / 180;
+        const cos = Math.cos(theta);
+        const sin = Math.sin(theta);
+        let hit = 0;
+        for (const spot of early)
+        {
+            const parts = spot.split(",");
+            const dx = Number(parts[0]) - poleX;
+            const dy = Number(parts[1]) - poleY;
+            const x = poleX + dx * cos - dy * sin;
+            const y = poleY + dx * sin + dy * cos;
+            for (const other of later)
+            {
+                const next = other.split(",");
+                const dist = Math.hypot(x - Number(next[0]), y - Number(next[1]));
+                if (dist < 1.8)
+                {
+                    hit++;
+                    break;
+                }
+            }
+        }
+        if (hit > best.hit)
+        {
+            best = { deg: deg, hit: hit };
+        }
+    }
+    return best;
+}
+
+function brightStars(frame)
+{
+    const spots = [];
+    for (let y = 0; y < 24; y++)
+    {
+        for (let x = 0; x < frame.width; x++)
+        {
+            if (y <= 5 && x >= 7 && x <= 24)
+            {
+                continue;
+            }
+            const px = readPixel(frame, x, y);
+            if (px[0] + px[1] + px[2] > 200 && px[2] > px[0])
+            {
+                spots.push(x + "," + y);
+            }
+        }
+    }
+    return spots;
+}
 
 function starSpots(frame)
 {
