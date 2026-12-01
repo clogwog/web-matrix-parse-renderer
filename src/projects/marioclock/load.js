@@ -1,4 +1,4 @@
-import { withAssetVersion } from "../../version.js?v=20261201";
+import { withAssetVersion } from "../../version.js?v=20261202";
 
 const FILES = [
     "sources/marioclock.cc",

@@ -1,10 +1,10 @@
-import { BUILD_VERSION } from "./version.js?v=20261201";
-import { createClock } from "./matrix/clock.js?v=20261201";
-import { findProject, listProjects } from "./projects/registry.js?v=20261201";
-import { PROJECT_TILE, PROJECT_TILE_GAP, placeProjectTiles } from "./projects/rail.js?v=20261201";
-import { locationWithProject, resolveProjectId } from "./projects/url.js?v=20261201";
-import { brightnessFromQuery, DEFAULT_DISPLAY_BRIGHTNESS, DISPLAY_BRIGHTNESS_MAX, DISPLAY_STORAGE_KEY, locationWithBrightness, parseBrightness } from "./render/display.js?v=20261201";
-import { PanelView } from "./render/panel-view.js?v=20261201";
+import { BUILD_VERSION } from "./version.js?v=20261202";
+import { createClock } from "./matrix/clock.js?v=20261202";
+import { findProject, listProjects } from "./projects/registry.js?v=20261202";
+import { PROJECT_TILE, PROJECT_TILE_GAP, placeProjectTiles } from "./projects/rail.js?v=20261202";
+import { locationWithProject, resolveProjectId } from "./projects/url.js?v=20261202";
+import { brightnessFromQuery, DEFAULT_DISPLAY_BRIGHTNESS, DISPLAY_BRIGHTNESS_MAX, DISPLAY_STORAGE_KEY, locationWithBrightness, parseBrightness } from "./render/display.js?v=20261202";
+import { PanelView } from "./render/panel-view.js?v=20261202";
 
 const description = document.querySelector("#description");
 const repoLink = document.querySelector("#repo");

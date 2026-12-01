@@ -1,8 +1,8 @@
-import { compileSources } from "../../cpp/compile.js?v=20261201";
-import { createSession } from "../../cpp/interpreter.js?v=20261201";
-import { MatrixProject } from "../project.js?v=20261201";
-import { sunlightArgv } from "./argv.js?v=20261201";
-import { SUNLIGHT_ENTRIES, loadSunlightFiles } from "./load.js?v=20261201";
+import { compileSources } from "../../cpp/compile.js?v=20261202";
+import { createSession } from "../../cpp/interpreter.js?v=20261202";
+import { MatrixProject } from "../project.js?v=20261202";
+import { sunlightArgv } from "./argv.js?v=20261202";
+import { SUNLIGHT_ENTRIES, loadSunlightFiles } from "./load.js?v=20261202";
 
 const DESCRIPTION = "Sunlight clock: a sky that follows the real sun and moon over Melbourne, sunrise, clouds and birds by day, sunset, stars and moon phases at night";
 const SHOWS = "HH:MM in Australia/Melbourne, redrawn every frame. ?demo=1 plays that day from midnight; speed=N is simulated minutes per real second.";
@@ -53,15 +53,28 @@ export class SunlightClockProject extends MatrixProject
             }
             try
             {
-                const step = session.step(host.clock.now());
-                if (step.frame)
+                const now = host.clock.now();
+                const drawn = session.step(now);
+                if (drawn.frame)
                 {
-                    host.onFrame(step.frame, {
+                    host.onFrame(drawn.frame, {
                         projectId: "sunlightclock",
-                        brightness: step.frame.brightness
+                        brightness: drawn.frame.brightness
                     });
                 }
-                if (step.done)
+                if (drawn.done)
+                {
+                    stopped = true;
+                    if (host.onDone)
+                    {
+                        host.onDone();
+                    }
+                    return;
+                }
+                // usleep(25000) publishes the same frame again. Drain it so the
+                // next tick starts a new sky, including the starfield step.
+                const paced = session.step(now);
+                if (paced.done)
                 {
                     stopped = true;
                     if (host.onDone)

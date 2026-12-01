@@ -323,7 +323,7 @@ Interpreted from the current upstream sources:
 
 ## What sunlightclock does here
 
-Interpreted from [clogwog/sunlightclock](https://github.com/clogwog/sunlightclock) at `b1419516cdba479a44245c64e1783f2a8abe0c55`:
+Interpreted from [clogwog/sunlightclock](https://github.com/clogwog/sunlightclock) at `c10f5a5d51861a51a7a8e6c222ce87eec47d7d98`:
 
 - `time(0)` and `gettimeofday` run on every frame. `MelbourneFromUnix` turns that UTC instant into Australia/Melbourne, including the October–April daylight rule. The Pi zone is not used
 - The bench passes `--demo` and `--demo-speed` when the page is `?project=sunlightclock&demo=1`. `speed` defaults to 60 simulated minutes per real second
@@ -371,4 +371,4 @@ Interpreted from [clogwog/sunlightclock](https://github.com/clogwog/sunlightcloc
 
 `src/projects/rexie/sources/rexie.cpp`, `rexieanimation.h`, and `pongnumberfont.bdf` are from [clogwog/rexie](https://github.com/clogwog/rexie) at `2e2411079a15f18e653fff8c09d1ee9206a34783`. The sprite header is generated from the upstream `icons/*.bmp` files, which are not vendored separately. The RGB-matrix library under upstream `include/` and `lib/` is not vendored.
 
-`src/projects/sunlightclock/sources/sunlightclock.cc`, `scene.cc`, and `scene.h` are from [clogwog/sunlightclock](https://github.com/clogwog/sunlightclock) at `b1419516cdba479a44245c64e1783f2a8abe0c55`. Upstream `docs/` stills and the day-cycle GIF are not vendored. The RGB-matrix library under upstream `include/` and `lib/` is not vendored. Birds step by the seconds returned from `gettimeofday`.
+`src/projects/sunlightclock/sources/sunlightclock.cc`, `scene.cc`, and `scene.h` are from [clogwog/sunlightclock](https://github.com/clogwog/sunlightclock) at `c10f5a5d51861a51a7a8e6c222ce87eec47d7d98`. Upstream `docs/` stills and the day-cycle GIF are not vendored. The RGB-matrix library under upstream `include/` and `lib/` is not vendored. Birds step by the seconds returned from `gettimeofday`. The night sky is a sidereal field, including the Southern Cross, and each frame clears the back buffer before `SwapOnVSync` and `usleep(25000)`.

@@ -45,9 +45,18 @@ test("sunlightclock draws Melbourne noon and night, then moves with the clock", 
     const demoWhen = melbourne(2026, 11, 30, 13, 0);
     const demo = open(program, files, ["sunlightclock", "--demo", "--demo-speed", "60"], demoWhen);
     const start = demo.step(demoWhen);
+    demo.step(demoWhen);
     const hourLater = demo.step(demoWhen + 1000);
     assert.ok(bufferDelta(start.frame.pixels, hourLater.frame.pixels) > 0);
     assert.equal(start.frame.brightness, 50);
+
+    const nightEarly = draw(program, files, ["sunlightclock"], melbourne(2026, 11, 24, 23, 0));
+    const nightLater = draw(program, files, ["sunlightclock"], melbourne(2026, 11, 25, 3, 0));
+    const earlyStars = starSpots(nightEarly.frame);
+    const laterStars = starSpots(nightLater.frame);
+    assert.ok(earlyStars.length >= 5);
+    assert.ok(laterStars.length >= 5);
+    assert.notDeepEqual(earlyStars, laterStars);
 
     const flock = open(program, files, ["sunlightclock"], when);
     const left = birdXs(flock.step(when).frame);
@@ -57,6 +66,23 @@ test("sunlightclock draws Melbourne noon and night, then moves with the clock", 
     assert.ok(right.length > 0);
     assert.notDeepEqual(left, right);
 });
+
+function starSpots(frame)
+{
+    const spots = [];
+    for (let y = 6; y < 26; y++)
+    {
+        for (let x = 0; x < frame.width; x++)
+        {
+            const px = readPixel(frame, x, y);
+            if (px[0] + px[1] + px[2] > 120)
+            {
+                spots.push(x + "," + y);
+            }
+        }
+    }
+    return spots;
+}
 
 function birdXs(frame)
 {

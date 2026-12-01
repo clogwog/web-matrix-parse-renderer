@@ -1,6 +1,6 @@
-import { VirtualMatrix } from "../matrix/virtual-matrix.js?v=20261201";
-import { localParts } from "../matrix/clock.js?v=20261201";
-import { drawBdfText, parseBdf } from "../matrix/bdf.js?v=20261201";
+import { VirtualMatrix } from "../matrix/virtual-matrix.js?v=20261202";
+import { localParts } from "../matrix/clock.js?v=20261202";
+import { drawBdfText, parseBdf } from "../matrix/bdf.js?v=20261202";
 
 const HOST_STRUCTS = new Map([
     ["timeval", [
@@ -23,8 +23,13 @@ const HOST_STRUCTS = new Map([
         { name: "chain_length", typeName: "int" },
         { name: "parallel", typeName: "int" },
         { name: "disable_hardware_pulsing", typeName: "bool" },
+        { name: "show_refresh_rate", typeName: "bool" },
         { name: "brightness", typeName: "int" },
-        { name: "pwm_bits", typeName: "int" }
+        { name: "pwm_bits", typeName: "int" },
+        { name: "pwm_lsb_nanoseconds", typeName: "int" },
+        { name: "scan_mode", typeName: "int" },
+        { name: "row_address_type", typeName: "int" },
+        { name: "multiplexing", typeName: "int" }
     ]]
 ]);
 
